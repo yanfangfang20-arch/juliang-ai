@@ -1319,36 +1319,99 @@ body.juliang-app #main #jl-planner {
   & .pl-more{padding:0 5px;font-size:12px;color:var(--pl-blue);border:0;background:none}
 }
 body.juliang-app #modal-root {
-  & .pl-editor [hidden] {display:none!important}
-  & .pl-editor :is(input,textarea,select){min-width:0;max-width:100%;font-size:14px}
-  & .pl-fields,& .pl-form-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
-  & .pl-wide{grid-column:1/-1}
-  & .pl-field {min-width:0;display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
-  & .pl-field>span {color:#485c77;--jl-weight:500}
-  & .pl-field>select,& .pl-field>input.input{width:100%}
-  & #pl-name{font-size:16px!important}
-  & #pl-note {min-height:72px;resize:vertical;width:100%}
-  & .pl-interval {display:grid;grid-template-columns:minmax(138px,1fr) minmax(103px,.68fr);gap:6px}
-  & .pl-interval input{width:100%}
-  & #pl-form h3 {margin:0 0 14px 0!important;font-size:15px!important;--jl-weight:600}
-  & .pl-form-body {border-top:1px solid var(--pl-edge);padding-top:16px;margin:14px 0 0;gap:24px}
+  & .modal:has(#pl-form) {width:min(920px,100%)}
+  @media(max-width:790px),(max-height:640px) {
+    & .modal.wide:has(#pl-form)>.jl-dialog-body {padding-block:8px}
+  }
+  @media(max-width:374px) {
+    & .modal.wide:has(#pl-form)>.jl-dialog-body {padding-inline:8px}
+  }
+  & #pl-form {
+    --pl-row-gap:12px;--pl-label:70px;--pl-gap:12px;--pl-columns:36px;
+    display:grid;grid-template-columns:minmax(0,1fr);row-gap:var(--pl-row-gap);
+    & [hidden] {display:none!important}
+    & :is(input,textarea,select) {min-width:0;max-width:100%;font-size:14px}
+    & .pl-field {display:grid;grid-template-columns:var(--pl-label) minmax(0,1fr);align-items:center;min-width:0;gap:var(--pl-gap)}
+    & .pl-field>span:first-child {color:#475b7b;line-height:20px;--jl-weight:500;white-space:nowrap}
+    & .pl-field>:is(select,input.input),& .pl-interval input {width:100%}
+    & .pl-fields,& .pl-form-body {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--pl-row-gap) var(--pl-columns)}
+    & .pl-wide {grid-column:1/-1}
+    & .pl-interval {display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:8px}
+    & .pl-interval:has(input[type="time"][hidden]) {grid-template-columns:minmax(0,1fr)}
+    & .pl-options {gap:10px}
+    & .pl-options>.pl-check {flex:0 0 calc(var(--pl-label) + var(--pl-gap) - 10px)}
+    & .pl-options>.pl-tone {margin-left:auto;grid-template-columns:auto auto;gap:10px}
+    & .pl-form-body {border-block:1px solid var(--pl-edge);padding-block:14px}
+    & .pl-form-body>div {min-width:0;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:var(--pl-row-gap)}
+    & .pl-form-body>div+div {position:relative}
+    & .pl-form-body>div+div::before {content:"";position:absolute;inset-block:1px;left:calc(var(--pl-columns) / -2);width:1px;background:var(--pl-edge)}
+    & .pl-form-body h3 {display:flex;gap:8px;align-items:center;margin:0;font-size:15px;line-height:22px;color:#233958;--jl-weight:600}
+    & .pl-form-body h3::before {content:"";width:3px;height:14px;background:var(--pl-blue);border-radius:2px}
+    & .pl-form-body .pl-field {min-height:34px}
+    & .pl-visibility {grid-template-columns:minmax(0,1fr) minmax(0,.67fr);column-gap:16px}
+    & .pl-visibility>.pl-field:last-child {grid-template-columns:auto minmax(0,1fr);gap:8px}
+    & .pl-field:has(>#pl-note) {align-items:start}
+    & .pl-field:has(>#pl-note)>span {margin-top:7px}
+    & #pl-note {width:100%;min-height:56px;height:62px;line-height:21px;resize:vertical}
+    & :is(#pl-error,#pl-warning) {margin:0;border-radius:6px;background:#fff6e7;color:#965009;padding:6px 10px;font-size:13px;line-height:20px}
+    & :is(#pl-error,#pl-warning):empty {display:none}
+    & .pl-people {gap:6px 16px}
+    & .pl-owner {color:#263d61}
+    & .pl-owner .icon {width:17px;height:17px;color:var(--pl-blue)}
+    & .pl-rights {gap:6px 12px;font-size:13px}
+    & .pl-colors {gap:11px;padding:5px 3px}
+    & .pl-colors input {appearance:none;margin:0;width:18px;height:18px;cursor:pointer;background:var(--tone);border-radius:50%;border:0}
+    & .pl-colors input:checked {outline:2px solid var(--tone);outline-offset:2px}
+    & .pl-inline select {width:auto;flex:0 1 auto;min-height:34px;height:34px}
+    & .pl-inline #pl-until {width:154px}
+    @media(max-height:740px) {
+      --pl-row-gap:9px;
+      & .pl-form-body {padding-block:10px}
+      & #pl-note {height:56px}
+    }
+    @media(min-width:791px) and (max-height:640px) {
+      --pl-row-gap:8px;
+    }
+    @media(max-width:900px) {
+      --pl-columns:24px;--pl-gap:8px;
+      & .pl-visibility {column-gap:10px}
+      & .pl-rights {column-gap:8px}
+    }
+    @media(max-width:790px) {
+      --pl-row-gap:8px;--pl-gap:8px;--pl-columns:12px;
+      & .pl-form-body {grid-template-columns:minmax(0,1fr);padding-block:9px;row-gap:10px}
+      & .pl-form-body>div+div::before {display:none}
+      & .pl-form-body .pl-field:not(:has(input.input,select)) {min-height:24px}
+      & .pl-form-body>div+div {padding-top:9px;border-top:1px solid var(--pl-edge)}
+      & .pl-options>.pl-tone {margin-left:0;grid-template-columns:var(--pl-label) 1fr;gap:var(--pl-gap)}
+      & .pl-options {gap:6px}
+      & .pl-options>.pl-check {flex-basis:calc(var(--pl-label) + var(--pl-gap) - 6px)}
+      & #pl-note {height:56px}
+    }
+    @media(max-width:745px) {
+      &>.pl-fields {grid-template-columns:minmax(0,1fr)}
+      & .pl-options>.pl-tone {flex-basis:100%}
+    }
+    @media(max-width:460px) {
+      --pl-row-gap:6px;--pl-gap:6px;
+      & .pl-visibility {grid-template-columns:minmax(0,1fr) 110px}
+      & .pl-visibility .pl-field:last-child {gap:4px}
+      & .pl-rights {column-gap:5px}
+      & .pl-rights .pl-check {gap:3px}
+    }
+    @media(max-width:386px) {
+      & .pl-rights .pl-check {font-size:13px!important}
+    }
+    @media(max-width:355px) {
+      & .pl-options>.pl-check {flex-basis:auto}
+      & .pl-visibility {grid-template-columns:minmax(0,1fr)}
+      & .pl-visibility>.pl-field:last-child {grid-template-columns:var(--pl-label) minmax(0,1fr);gap:var(--pl-gap)}
+      & .pl-field:has(>.pl-interval) {grid-template-columns:minmax(0,1fr);gap:4px}
+    }
+  }
   & .pl-inline,& .pl-owner,& .pl-rights,& .pl-check,& .pl-people,& #pl-limit,& .pl-colors {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-  & .pl-inline select {width:auto;flex:0 1 auto;min-height:34px;height:34px}
-  & .pl-inline #pl-until{width:154px}
   & .pl-check {cursor:pointer;gap:6px;white-space:nowrap}
   & .pl-check input {width:15px;height:15px;accent-color:var(--pl-blue);margin:0}
-  & .pl-rights{gap:8px 14px;font-size:13px}
-  & .pl-owner{margin-bottom:10px}
-  & .pl-owner small {color:#6f819a}
-  & .pl-owner .icon {width:17px;height:17px;color:var(--pl-blue)}
-  & .pl-people{margin-bottom:12px;gap:16px}
-  & .pl-colors {gap:11px;padding:5px 3px}
-  & .pl-colors input {appearance:none;margin:0;width:18px;height:18px;cursor:pointer;background:var(--tone);border-radius:50%;border:0}
-  & .pl-colors input:checked {outline:2px solid var(--tone);outline-offset:2px}
-  & #pl-warning:not(:empty) {margin-top:10px;border-radius:6px}
-  & #pl-form .pl-interval:has(input[type="time"][hidden]) {grid-template-columns:minmax(0,1fr)}
-  & #pl-warning:not(:empty),& #pl-error:not(:empty){background:#fff6e7;color:#9e5403;padding:8px 10px;line-height:20px;font-size:13px}
-  & #pl-warning:empty,& #pl-error:empty{display:none}
   & .pl-detail>div {display:grid;grid-template-columns:82px minmax(0,1fr);gap:8px;padding:8px 0}
   & .pl-detail p {margin:0;white-space:pre-line;overflow-wrap:anywhere}
   & .pl-detail span,& .pl-muted {color:#7386a1}
@@ -1388,8 +1451,6 @@ body.juliang-app #modal-root {
     & .pl-hours{--rail:47px}
     & .pl-times span{padding-right:5px}
   }
-  body.juliang-app #modal-root :is(.pl-fields,.pl-form-body){grid-template-columns:minmax(0,1fr);gap:0}
-  body.juliang-app #modal-root #pl-form .pl-interval{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
 }
 
 @media(max-width:930px) {
@@ -4031,8 +4092,9 @@ body.juliang-app #main .attention-count.is-subtle{background:#ffeeef;color:#cb28
 }
 
 /* 历史会话的检索和阅读区域独立滚动。 */
+#main {--jl-archive-width:288px}
 #main .history-layout{
-  display:grid;grid-template-columns:clamp(300px,24vw,382px) minmax(0,1fr);gap:var(--jl-gap);
+  display:grid;grid-template-columns:var(--jl-archive-width) minmax(0,1fr);gap:var(--jl-gap);
   grid-template-rows:minmax(0,1fr);min-height:0;
   height:calc(100vh - var(--jl-header-height,110px) - var(--jl-gap) - 12px);
   height:calc(100dvh - var(--jl-header-height,110px) - var(--jl-gap) - 12px)
@@ -5407,11 +5469,11 @@ body.juliang-app .jl-todo-files:not(:empty) {
   body.juliang-app #main :is(.meeting-workspace,.conversation-history) {
     & .archive-periods {
       grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-      padding:3px;border-radius:6px;gap:2px;background:#f2f6fc
+      padding:2px;border-radius:5px;gap:2px;background:#f2f6fc
     }
     & .archive-periods button {
-      min-width:0;background:transparent;border:none;border-radius:4px;padding:0 2px;
-      font:inherit;font-size:14px;height:29px;color:#465e81;white-space:nowrap
+      display:grid;place-items:center;min-width:0;background:transparent;border:none;border-radius:3px;padding:0 2px;
+      font:inherit;font-size:14px;line-height:20px;height:24px;color:#465e81;white-space:nowrap
     }
     & .archive-periods button:hover {color:var(--jl-action);background:#e7efff}
     & .archive-periods button[aria-pressed="true"] {
@@ -5429,19 +5491,19 @@ body.juliang-app .jl-todo-files:not(:empty) {
     & .archive-date-range input::-webkit-calendar-picker-indicator {margin-left:1px}
   }
   #main .conversation-history .history-date-tools {
-    display:grid;flex:none;gap:8px;width:min(360px,100% - 24px);margin:2px 12px 12px;min-width:0
+    display:grid;flex:none;gap:6px;width:min(360px,100% - 24px);margin:0 12px 8px;min-width:0
   }
   #main .conversation-history #workspace-history-rows {border-top:1px solid #e6edf7;padding-top:7px}
   body.juliang-app #main .workbench-shell .meeting-workspace {
     --mr-line:#e6edf7;--mr-muted:#687b96;
     padding:0;background:transparent;border:0;box-shadow:none;overflow:visible;
-    & .meeting-layout {gap:0 12px;grid-template-columns:clamp(310px,23vw,400px) minmax(0,1fr)}
+    & .meeting-layout {gap:0 12px;grid-template-columns:var(--jl-archive-width) minmax(0,1fr)}
     & .meeting-history {
       background:white;border:0;border-radius:9px;padding:0;overflow:hidden;
       height:max(465px,calc(100dvh - var(--jl-header-height,110px) - 2 * var(--jl-gap,12px)));
       flex-direction:column;align-items:stretch;gap:0
     }
-    & .meeting-archive-tools {padding:12px 14px;margin:0;gap:8px;grid-template-columns:minmax(0,1fr) 114px}
+    & .meeting-archive-tools {padding:12px 12px 8px;margin:0;gap:6px 8px;grid-template-columns:minmax(0,1fr) 114px}
     & .meeting-archive-tools select {width:100%;font-size:14px}
     & .meeting-archive-tools select {column-gap:6px!important;padding-inline:9px!important}
     & .meeting-archive-tools .workbench-search input {padding-right:5px!important}
@@ -5451,7 +5513,7 @@ body.juliang-app .jl-todo-files:not(:empty) {
       scrollbar-width:thin;scrollbar-color:#cfdbed transparent;display:block;padding:7px
     }
     & .meeting-row {position:relative;min-width:0;margin:2px 0}
-    & .meeting-history-item {display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:center;gap:8px;min-width:0;padding:10px 40px 10px 11px;margin:0;border:0;border-radius:7px}
+    & .meeting-history-item {display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:center;gap:6px;min-width:0;padding:10px 36px 10px 9px;margin:0;border:0;border-radius:7px}
     & .meeting-row:is(:hover,:focus-within) .meeting-history-item:not(.active) {background:#f5f8fe}
     & .meeting-history-item.active {background:#eaf2ff}
     & .meeting-row-title {display:flex;min-width:0;align-items:center;gap:5px;line-height:21px}
@@ -5506,7 +5568,7 @@ body.juliang-app .jl-todo-files:not(:empty) {
       & .meeting-summary-toolbar .btn {font-size:13px;padding-inline:8px}
     }
     @media(max-width:460px) {
-      & .meeting-archive-tools {grid-template-columns:minmax(0,1fr) 114px;padding:10px}
+      & .meeting-archive-tools {grid-template-columns:minmax(0,1fr) 114px;padding:10px 10px 8px}
       & .meeting-heading-actions {gap:6px}
       & .meeting-heading-actions .btn {padding-inline:7px;font-size:13px}
       & .meeting-archive-items {padding:4px}
@@ -5801,6 +5863,30 @@ body.juliang-app #main {
 }
 /* 经营对话：消息与输入区同宽，按本轮结果展开预览。 */
 @media screen {
+  /* 菜单、最近会话在各自的可用高度内滚动。 */
+  body #sidebar #nav #jl-menu-stack {
+    min-height:0;flex:0 1 auto;overflow-x:hidden;overflow-y:auto;scrollbar-width:none
+  }
+  body #sidebar #nav #jl-studio-recent {
+    display:flex;flex-direction:column;flex:none;min-width:0;max-height:46cqh;margin:7px 0 3px;
+    border-top:1px solid #d9e3f4;padding-top:5px;
+    & .jl-recent-head{flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 5px 2px 14px}
+    & h2{margin:0;padding:0;font-size:12px;line-height:20px;--jl-weight:400;color:#70819e}
+    & ul{list-style:none;padding:0;margin:0;min-height:0;overflow-y:auto;scrollbar-width:none}
+    & button {
+      display:block;min-height:31px;line-height:21px;width:100%;text-align:left;overflow:hidden;text-overflow:ellipsis;
+      white-space:nowrap;padding:5px 5px 5px 14px;font-size:var(--jl-data-text);--jl-weight:400;color:var(--jl-menu-ink);
+      background:none;box-shadow:none;border:0;border-radius:6px;transition:background-color .15s,color .15s
+    }
+    & button[data-jl-more]{flex:none;color:#617796;font-size:12px}
+    & button:is(:hover,:focus-visible){color:var(--jl-action);background:#e0eaff}
+    & button:focus-visible{outline:2px solid #82adff;outline-offset:-2px}
+    & button[aria-current]{color:var(--jl-action);background:var(--jl-active);--jl-weight:500}
+    & .jl-recent-head button[data-nav="history"]{
+      width:auto;min-height:28px;padding:3px 9px;line-height:20px;font-size:12px;color:var(--jl-action);
+    }
+    @media(max-width:900px){& button{min-height:36px}}
+  }
   body.juliang-app #main:has(>.jl-studio){padding-bottom:0}
   body.juliang-app #main .jl-studio {
     --chat-space:clamp(16px,2.2vw,40px);--read-width:800px;--jl-chat-line:#e5edf8;
@@ -6472,7 +6558,8 @@ function jlStudioItems(business){
 function jlStudioWindow(results,business){
   const key=currentWorkspaceConversation||workspaceMemorySession?.id||'new';
   if(!jlStudioUI||jlStudioUI.key!==key||!document.querySelector('#main>.jl-studio')){
-    jlStudioUI={key,opened:false,expanded:false,draft:'',count:-1,selected:null};
+    const draft=currentWorkspaceConversation?historyDrafts.get(historyDraftKey(currentWorkspaceConversation))||'':'';
+    jlStudioUI={key,opened:false,expanded:false,draft,count:-1,selected:null};
   }
   const ui=jlStudioUI;
   const latest=results.at(-1);
@@ -6862,6 +6949,7 @@ function jlStudioSend(){
   const text=input?.value.trim();
   if(!text){input?.focus();toast('输入问题或修改要求');return;}
   const old=input.value;
+  const draftKey=currentWorkspaceConversation&&historyDraftKey(currentWorkspaceConversation);
   ui.draft='';ui.sending=true;
   const before=studioNotes.length;
   try{
@@ -6872,7 +6960,7 @@ function jlStudioSend(){
     ui.sending=false;
     if(route==='studio'&&ui===jlStudioUI&&before===studioNotes.length){
       ui.draft=old;const field=$('#studio-prompt');if(field)field.value=old;
-    }
+    }else if(draftKey)historyDrafts.delete(draftKey);
   }
 }
 function jlShowOutput(place){
@@ -6912,6 +7000,10 @@ function jlHideOutput(){
 document.addEventListener('input',event=>{
   if(event.target.id!=='studio-prompt'||!jlStudioUI)return;
   jlStudioUI.draft=event.target.value;
+  if(currentWorkspaceConversation){
+    const key=historyDraftKey(currentWorkspaceConversation);
+    if(jlStudioUI.draft)historyDrafts.set(key,jlStudioUI.draft);else historyDrafts.delete(key);
+  }
   jlStudioSize(event.target);
 });
 document.addEventListener('click',event=>{
@@ -7173,18 +7265,22 @@ function renderNavigation() {
     const visible=ids.filter(id=>id!=='warehouse'||canManageBusinessRules());
     return `<section class="jl-cluster" data-cluster="${key}"><button type="button" class="jl-group${selected?' has-page':''}" data-jl-fold="${key}" aria-expanded="${!jlFolded.has(key)}" aria-controls="jl-items-${key}"><span>${title}</span>${icon('chevron')}</button><div id="jl-items-${key}" class="jl-items" ${jlFolded.has(key)?'hidden':''}>${visible.map(item).join('')}</div></section>`;
   }).join('');
-  return groups + (activeWorkspaceProfile().guest ? '' : `<section class="sidebar-history" id="sidebar-history" aria-labelledby="sidebar-history-title">${sidebarWorkspaceHistory()}</section>`);
+  return `<div id="jl-menu-stack">${groups}</div>`+jlRecentConversations();
 }
 function refreshWorkspaceNavigation() {
-  const navigation=$('#nav'), before=navigation.scrollTop, changed=navigation.dataset.jlRoute!==route;
+  const navigation=$('#nav'), changed=navigation.dataset.jlRoute!==route;
+  const before=$('#jl-menu-stack')?.scrollTop||0, recent=$('#jl-recent-titles')?.scrollTop||0;
   navigation.innerHTML=renderNavigation();
   navigation.dataset.jlRoute=route;
-  navigation.scrollTop=before;
+  const stack=$('#jl-menu-stack'),list=$('#jl-recent-titles');
+  if(!stack)return;
+  stack.scrollTop=before;
+  if(list)list.scrollTop=recent;
   if(changed){
-    const active=navigation.querySelector('button[data-nav][aria-current]');
+    const active=stack.querySelector('button[data-nav][aria-current]');
     if(active){
-      const bounds=navigation.getBoundingClientRect(), a=active.getBoundingClientRect();
-      if(a.bottom>bounds.bottom||a.top<bounds.top)navigation.scrollTop+=a.top-bounds.top-bounds.height*.45;
+      const bounds=stack.getBoundingClientRect(), a=active.getBoundingClientRect();
+      if(a.bottom>bounds.bottom||a.top<bounds.top)stack.scrollTop+=a.top-bounds.top-bounds.height*.45;
     }
   }
 }
@@ -7195,7 +7291,15 @@ $('#nav').addEventListener('click',ev=>{
   const id=toggle.dataset.jlFold, open=toggle.getAttribute('aria-expanded')==='true';
   if(open)jlFolded.add(id); else jlFolded.delete(id);
   toggle.setAttribute('aria-expanded',String(!open));
-  $('#jl-items-'+id).hidden=open;
+  const items=$('#jl-items-'+id);
+  items.hidden=open;
+  if(!open){
+    const group=toggle.closest('.jl-cluster'), stack=$('#jl-menu-stack');
+    if(group&&stack&&stack.scrollHeight>stack.clientHeight){
+      const target=group.offsetHeight<=stack.clientHeight?group:items.firstElementChild;
+      target?.scrollIntoView({block:'nearest'});
+    }
+  }
 });
 
 
@@ -8762,13 +8866,15 @@ const jlPlanner=(()=>{
     draft={identity:identity(),item,prevDate:item.date};
     const showRoster=own(item)||item.roster;
     const members=people().filter(p=>p.id!==item.owner&&(showRoster||p.id===user().id));
-    const interval=(name,id,clock)=>`<div class="pl-field"><span>${name}</span><div class="pl-interval">${dateBox(id,item[id],name+'日期')}${box(clock,item[clock],'',`type="time" aria-label="${name}时间"`)}</div></div>`;
+    const interval=(name,id,clock)=>`<div class="pl-field"><span>${name}时间</span><div class="pl-interval">${dateBox(id,item[id],name+'日期')}${box(clock,item[clock],'',`type="time" aria-label="${name}时间"`)}</div></div>`;
     const form=`<div id="pl-form" class="pl-editor">
       ${field('日程主题',box('name',item.name,'添加主题','maxlength="100" autocomplete="off"'),true)}
       <div class="pl-fields">
         ${interval('开始','date','time')}${interval('结束','last','finish')}
-        <div class="pl-inline pl-wide">${checkbox('all','全天',item.all)}${selectBox('zone',zones,item.zone,'时区')}${selectBox('repeat',repeats,item.repeat,'重复方式')}
-          <label id="pl-limit">重复至 ${dateBox('until',item.until||'','重复截止日')}</label></div>
+        <div class="pl-inline pl-wide pl-options">${checkbox('all','全天',item.all)}${selectBox('zone',zones,item.zone,'时区')}${selectBox('repeat',repeats,item.repeat,'重复方式')}
+          <label id="pl-limit">重复至 ${dateBox('until',item.until||'','重复截止日')}</label>
+        <div class="pl-field pl-tone"><span>日程颜色</span><div class="pl-colors">${Object.entries(colors).map(([k,label])=>`<label data-tone="${k}" title="${label}"><input type="radio" name="pl-color" value="${k}" aria-label="${label}" ${item.color===k?'checked':''}></label>`).join('')}</div></div>
+        </div>
       </div>
       <div id="pl-warning" role="status"></div>
       <div class="pl-form-body"><div>
@@ -8780,19 +8886,18 @@ const jlPlanner=(()=>{
           ${navButton('remind','＋ 添加提醒','','pl-link')}
           <div id="pl-extra" class="pl-inline" ${item.reminders.length>1?'':'hidden'}>${selectBox('second',mins,item.reminders[1]??15,'第二次提醒')}${navButton('unremind','移除','','pl-link')}</div>
         </div></div>
-        <div class="pl-fields">
+        <div class="pl-fields pl-visibility">
           ${field('可见范围',selectBox('visibility',{private:'仅参与者',busy:'团队仅看忙闲',public:'团队可看详情'},item.visibility))}
           ${field('忙闲',selectBox('busy',{busy:'忙碌',free:'空闲'},item.busy?'busy':'free'))}
         </div>
       </div><div>
         <h3>参与者</h3>
-        <div class="pl-owner">${icon('expert')}${esc(personName(item.owner))} <small>组织者</small></div>
-        <div class="pl-people">${members.map(p=>checkbox('member-'+p.id,esc(p.name),item.participants.includes(p.id))).join('')}</div>
+        <div class="pl-field"><span>组织者</span><div class="pl-owner">${icon('expert')}${esc(personName(item.owner))}</div></div>
+        ${members.length?`<div class="pl-field"><span>团队成员</span><div class="pl-people">${members.map(p=>checkbox('member-'+p.id,esc(p.name),item.participants.includes(p.id))).join('')}</div></div>`:''}
         ${showRoster?field('其他参与者',box('others',item.others,'姓名或邮箱，仅作记录','maxlength="400"')):''}
         <div class="pl-field"><span>参与者权限</span><div class="pl-rights">${checkbox('edit','修改日程',item.edit)}${checkbox('invite','邀请参与者',item.invite)}${checkbox('roster','查看参与者',item.roster)}</div></div>
-        <div class="pl-field"><span>日程颜色</span><div class="pl-colors">${Object.entries(colors).map(([k,label])=>`<label data-tone="${k}" title="${label}"><input type="radio" name="pl-color" value="${k}" aria-label="${label}" ${item.color===k?'checked':''}></label>`).join('')}</div></div>
       </div></div>
-      ${field('日程描述',`<textarea class="input" id="pl-note" rows="3" placeholder="添加议程、资料或备注" maxlength="3000">${esc(item.note)}</textarea>`,true)}
+      ${field('日程描述',`<textarea class="input" id="pl-note" rows="2" placeholder="添加议程、资料或备注" maxlength="3000">${esc(item.note)}</textarea>`,true)}
       <p id="pl-error" role="alert"></p>
     </div>`;
     modal(e?(e.repeat!=='none'?'编辑整个重复系列':'编辑日程'):'新建日程','',form,
@@ -18553,8 +18658,15 @@ function beginWorkspaceConversation() {
 
 function storeWorkspaceConversation() {
   if (route!=='studio'||!currentWorkspaceConversation) return;
-  const item=workspaceConversations().find(record=>record.id===currentWorkspaceConversation);
-  if (!item) return;
+  const saved=workspaceConversations();
+  let item=saved.find(record=>record.id===currentWorkspaceConversation);
+  if(!item&&currentWorkspaceConversation.startsWith('history-start-')){
+    const seed=historyOpeningChats().find(row=>row.id===currentWorkspaceConversation);
+    if(!seed||studioNotes.length<=seed.notes.length)return;
+    item=seed;
+    saved.unshift(item);
+  }
+  if(!item)return;
   const now=snapshotWorkspaceConversation();
   if (Object.keys(now).every(key=>JSON.stringify(item[key])===JSON.stringify(now[key]))) return;
   Object.assign(item,now,{updated:Date.now()});persist();
@@ -18644,7 +18756,7 @@ function historyStaffReply(note){
   if(note.memoryScope&&!employeeMemoryResultVisible(note.memoryScope))return '团队或数据权限已变化，请重新查询。';
   return [note.title,note.detail,note.next].filter(Boolean).map(jlSystemCaption).join('\n')||'请在数字员工工作对话中查看结果。';
 }
-function workspaceHistoryItems(){
+function workspaceHistoryItems(titlesOnly=false){
   const owner=activeWorkspaceProfile();
   if(owner.guest)return [];
   const saved=workspaceConversations();
@@ -18652,6 +18764,7 @@ function workspaceHistoryItems(){
   const ids=new Set(saved.map(item=>item.id));
   const entries=[...saved,...historyOpeningChats().filter(item=>!ids.has(item.id))];
   const chats=entries.filter(canOpenWorkspaceConversation).map(item=>{
+    if(titlesOnly)return {id:item.id,title:item.title,time:item.updated,record:item};
     const messages=[{type:'user',text:item.prompt}];
     const first=item.businessMemorySession?.initial;
     const scope=item.contexts.find(c=>c.compassScope)?.compassScope;
@@ -18668,25 +18781,76 @@ function workspaceHistoryItems(){
     const thread=aiDemo.employeeConversations?.[`${owner.id}:${employee.id}`]||[];
     const requests=thread.filter(note=>note.type==='user');
     if(!requests.length||!requests.every(note=>businessPromptAllowed(note.text)))return [];
+    if(titlesOnly)return [{id:employee.id,title:titles[employee.id]||employee.name,time:requests.at(-1).at||0,employee}];
     const messages=thread.map(note=>{
       if(note.type==='user')return {type:'user',text:note.text};
       return {type:'ai',text:note.memoryScope&&!employeeMemoryResultVisible(note.memoryScope)?historyStaffReply(note):note.kind==='performance'?note.summary:note.kind==='reconciliation'?note.report.summary:historyStaffReply(note)};
     });
     return [{id:employee.id,title:titles[employee.id]||employee.name,time:requests.at(-1).at||0,kind:'数字员工',creatorName:requests[0].creatorName||owner.name,glyph:'robot',messages,employee}];
   });
+  if(titlesOnly)return [...chats,...employees];
   const rank=new Map(pins.map((id,i)=>[id,pins.length-i]));
   return [...chats,...employees].map(item=>({...item,pinRank:rank.get(item.id)||0}))
     .sort((a,b)=>b.pinRank-a.pinRank||b.time-a.time);
 }
 
-function sidebarWorkspaceHistory(){
-  return `<button type="button" data-nav="history" class="sidebar-history-all" aria-label="历史会话" ${route==='history'?'aria-current="page"':''}>${icon('clock')}<span id="sidebar-history-title">历史会话</span>${icon('chevron')}</button>`;
+// 左侧只展示当前账号可访问的最近会话，不受历史会话页的日期和搜索条件影响。
+let jlRecentExpanded=false;
+const jlRecentLimit=5;
+function jlRecentConversations(){
+  if(activeWorkspaceProfile().guest)return '';
+  const rows=workspaceHistoryItems(true).sort((a,b)=>b.time-a.time);
+  const more=rows.length>jlRecentLimit;
+  const visible=jlRecentExpanded?rows:rows.slice(0,jlRecentLimit);
+  const current=route==='studio'?currentWorkspaceConversation:
+    route==='employees'&&employeeView==='chat'&&employeeTab==='chat'?employeeNavDefault()?.id:null;
+  const titles=visible.map(item=>{
+    const title=item.title||'未命名对话';
+    return `<li><button type="button" data-jl-recent="${esc(item.id)}" title="${esc(title)}" ${item.id===current?'aria-current="true"':''}>${esc(title)}</button></li>`;
+  }).join('');
+  return `<section id="jl-studio-recent" aria-labelledby="jl-recent-label">
+    <div class="jl-recent-head"><h2 id="jl-recent-label">最近</h2>
+      <button type="button" data-nav="history" title="查看全部历史会话" aria-label="全部历史会话" ${route==='history'?'aria-current="page"':''}>全部</button>
+    </div>
+    <ul id="jl-recent-titles">${titles}</ul>
+    ${more?`<button type="button" data-jl-more aria-expanded="${jlRecentExpanded}" aria-controls="jl-recent-titles">${jlRecentExpanded?'收起':'展开更多'}</button>`:''}
+  </section>`;
 }
-
 function refreshSidebarWorkspaceHistory(){
-  const sidebarHistory=$('#sidebar-history');
-  if(sidebarHistory)sidebarHistory.innerHTML=sidebarWorkspaceHistory();
+  const panel=$('#jl-studio-recent');
+  if(!panel)return;
+  const scroll=$('#jl-recent-titles').scrollTop;
+  panel.outerHTML=jlRecentConversations();
+  const list=$('#jl-recent-titles');
+  if(list)list.scrollTop=scroll;
 }
+$('#nav').addEventListener('click',event=>{
+  const button=event.target.closest('#jl-studio-recent button');
+  if(!button||activeWorkspaceProfile().guest)return;
+  if(button.dataset.nav==='history'){
+    workspaceHistoryQuery='';
+    historyDateFilter={period:'all',from:'',to:''};
+    return; // 由通用菜单点击事件进入完整的历史会话页。
+  }
+  if(button.hasAttribute('data-jl-more')){
+    jlRecentExpanded=!jlRecentExpanded;
+    refreshSidebarWorkspaceHistory();
+    const target=jlRecentExpanded?$$('#jl-recent-titles button')[jlRecentLimit]:$('#jl-studio-recent [data-jl-more]');
+    if(event.detail===0)target?.focus({preventScroll:true});
+    target?.scrollIntoView({block:'nearest'});
+    return;
+  }
+  const id=button.dataset.jlRecent;
+  const item=workspaceHistoryItems(true).find(row=>row.id===id);
+  if(!item){refreshWorkspaceNavigation();toast('该会话已不可访问');return;}
+  if(route==='studio'&&id===currentWorkspaceConversation){$('#sidebar').classList.remove('open');return;}
+  storeWorkspaceConversation();
+  if(item.employee){openEmployeeCenter(item.employee);$('#sidebar').classList.remove('open');return;}
+  if(!restoreWorkspaceConversation(item.record)){toast('该会话已不可访问');return;}
+  historySelected=id;
+  go('studio');
+  if(event.detail===0)$('#jl-recent-titles [aria-current]')?.focus({preventScroll:true});
+});
 
 
 // 会话设置按当前身份保存，内置会话记录删除标记，数字员工仅使用会话别名。
@@ -18756,6 +18920,7 @@ function historyEditDialog(item,remove){
   }
 }
 function refreshHistoryAfterEdit(id,op){
+  refreshSidebarWorkspaceHistory();
   const list=$('#workspace-history-rows'),detail=$('#history-detail');
   const oldIndex=[...list.querySelectorAll('.conversation-history-item')].findIndex(b=>b.dataset.id===historySelected);
   const rows=historyRowsForQuery();
@@ -18927,6 +19092,7 @@ function sendHistoryReply(form){
     persist();
   }
   input.value='';historyDraftChanged(input);
+  refreshSidebarWorkspaceHistory();
   // 回复后会话更新到今天，保持刚回复的会话可见。
   const calendar=meetingCalendar();
   if (!archiveDateMatches(historyDateFilter,calendar.today,calendar)) {
