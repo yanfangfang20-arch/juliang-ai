@@ -3643,7 +3643,6 @@ body #main :is(.staff-console,.asset-library,.decision-grid,.collab-board-layout
   gap:7px;min-width:80px;height:32px;border-radius:9px;color:#195fed;background:#eaf2ff;
   font-size:14px;--jl-weight:500;transition:background-color .17s,color .17s
 }
-#main .jl-todo-view .icon{height:15px;width:15px}
 #main .jl-todo-item:focus-visible{outline:2px solid var(--jl-action);outline-offset:-2px}
 #main .jl-todo-item:is(:hover,:focus-visible){box-shadow:0 5px 15px #30557e17,0 0 0 1px #bcd4ff}
 #main .jl-todo-item:is(:hover,:focus-visible) .jl-todo-name{color:var(--jl-action)}
@@ -5058,9 +5057,7 @@ body.juliang-app .jl-pager .jl-page-numbers button[aria-current=page]:enabled{
       min-width:80px;min-height:33px;white-space:nowrap;border:0;border-radius:9px;background:#eaf2ff;
       color:#195fed;font-size:14px;--jl-weight:500;transition:background-color .17s,color .17s
     }
-    &>footer .btn .icon {height:15px;width:15px;transition:transform .17s}
     &>footer .btn:is(:hover,:focus-visible){background:var(--jl-action);color:white}
-    &>footer .btn:hover .icon {transform:translateX(2px)}
     & button:focus-visible {outline:2px solid #397bff;outline-offset:3px}
     @media (hover:hover) {
       &:hover {box-shadow:0 9px 23px #30557e17,0 2px 5px #233d7109;transform:translateY(-2px)}
@@ -12018,7 +12015,7 @@ function catalogCard(type,item,index) {
     </header>
     <p>${esc(description||'暂无介绍')}</p>
     <div class="catalog-tags">${output?`<span title="交付内容">${icon('file')}${esc(output)}</span>`:''}</div>
-    <footer>${jlCatalogByline(type,item)}${runnable?btn('使用'+icon('arrow'),'use-skill','small',attrs):btn('编辑草稿'+icon('arrow'),'edit-skill-method','small',attrs)}</footer>
+    <footer>${jlCatalogByline(type,item)}${runnable?btn('使用','use-skill','small',attrs):btn('编辑草稿','edit-skill-method','small',attrs)}</footer>
   </article>`;
 }
 
@@ -12138,7 +12135,7 @@ function renderWorkbenchFavoriteCard(type,item) {
     </header>
     <p>${esc(description||'暂无介绍')}</p>
     <div class="catalog-tags">${tags}</div>
-    <footer>${byline}${btn(actionLabel+icon('arrow'),'open-pinned-asset','small',attrs)}</footer>
+    <footer>${byline}${btn(actionLabel,'open-pinned-asset','small',attrs)}</footer>
   </article>`;
 }
 
@@ -12203,7 +12200,7 @@ function jlDeskPending(){
         </span>
         <span class="jl-todo-meta"><span class="jl-todo-source" title="来源　${source}">${icon('layers')}<span>${source}</span></span>
           <span class="jl-todo-due" title="截止时间　${due}">${icon('clock')}<span class="jl-deadline-label">截止时间</span>${due}</span></span>
-        <span class="jl-todo-view">查看${icon('arrow')}</span>
+        <span class="jl-todo-view">查看</span>
       </button></li>`;
     }).join('')}</ul>
   </section>`;
@@ -14148,7 +14145,7 @@ function employeeCardResults(groups) {
       </header>
       <p>${esc(description||employee.scope)}</p>
       <div class="catalog-tags">${effectiveEmployeeSkills(employee).slice(0,2).map(skill=>`<span>${esc(skill)}</span>`).join('')}</div>
-      <footer>${jlCatalogByline('employee',employee)}${btn('交办'+icon('arrow'),'select-staff','small',`data-id="${esc(employee.id)}" aria-label="打开${esc(employee.name)}的对话"`)}</footer>
+      <footer>${jlCatalogByline('employee',employee)}${btn('交办','select-staff','small',`data-id="${esc(employee.id)}" aria-label="打开${esc(employee.name)}的对话"`)}</footer>
     </article>`;
   }).join('')}</div>`;
 }
