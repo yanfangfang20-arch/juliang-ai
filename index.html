@@ -3342,10 +3342,12 @@ body #sidebar #nav .jl-cluster .jl-group,body #sidebar #nav .jl-cluster[data-clu
  min-height:38px;padding:5px 16px 5px 10px;background:transparent;border-radius:6px;letter-spacing:0;font-size:14px;font-weight:500;color:#304768;
 }
 body #sidebar #nav .jl-group-label{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
-body #sidebar #nav .jl-group-label>.icon{
+body #sidebar #nav .jl-group-label>.icon,
+body #sidebar #nav #jl-studio-recent .history-glyph>.icon{
   width:18px;height:18px;margin-left:-1px;stroke-width:1.8;color:#4f6387;pointer-events:none
 }
-body #sidebar #nav .jl-group:is(.has-page,:hover,:focus-visible) .jl-group-label>.icon{color:var(--jl-action)}
+body #sidebar #nav .jl-group:is(.has-page,:hover,:focus-visible) .jl-group-label>.icon,
+body #sidebar #nav #jl-studio-recent button:is([aria-current],:hover,:focus-visible) .history-glyph>.icon{color:var(--jl-action)}
 body #sidebar #nav .jl-group[aria-expanded=true]>.icon{transform:rotate(180deg)}
 body #sidebar #nav .jl-group[aria-expanded=false]>.icon{transform:none}
 body #sidebar #nav .jl-cluster .jl-group:hover{color:var(--jl-action)}
@@ -6012,10 +6014,9 @@ body.juliang-app #main {
       white-space:nowrap;padding:5px 5px 5px 14px;font-size:var(--jl-data-text);--jl-weight:400;color:var(--jl-menu-ink);
       background:none;box-shadow:none;border:0;border-radius:6px;transition:background-color .15s,color .15s
     }
-    & button[data-jl-recent]{display:flex;align-items:center;gap:7px;padding-left:8px}
+    & button[data-jl-recent]{display:flex;align-items:center;gap:7px;padding-left:10px}
     & .jl-recent-title{min-width:0;overflow:hidden;text-overflow:ellipsis}
-    & .history-glyph{display:inline-flex;align-items:center;justify-content:center;flex:none;color:#4775c9}
-    & .history-glyph .icon{width:16px;height:16px}
+    & .history-glyph{display:inline-flex;align-items:center;justify-content:center;flex:none}
     & button[data-jl-more]{flex:none;color:#617796;font-size:12px}
     & button:is(:hover,:focus-visible){color:var(--jl-action);background:#e0eaff}
     & button:focus-visible{outline:2px solid #82adff;outline-offset:-2px}
@@ -6025,7 +6026,6 @@ body.juliang-app #main {
     }
     @media(max-width:900px){& button{min-height:36px}}
   }
-  body #sidebar #nav #jl-studio-recent .history-glyph[data-kind="employee"],
   #main .history-glyph[data-kind="employee"]{color:#7456cf}
   #main .conversation-history-item:not([aria-pressed=true]) .history-glyph[data-kind="employee"]{background:#f1edff}
   body.juliang-app #main:has(>.jl-studio,>.jl-history-focus){padding-bottom:0}
@@ -6429,6 +6429,8 @@ function jlSystemCaption(value){
 }
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const paths={home:'M3 10 12 3l9 7M5 9v12h5v-7h4v7h5V9',chart:'M4 3v17h17M8 15l4-5 4 2 5-7',skill:'m12 3 3 6 6 3-6 3-3 6-3-6-6-3 6-3Z',expert:'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-3a8 8 0 0 1 16 0v3',robot:'M5 7h14v14H5zM12 3v4M2 11v5M22 11v5M8 12h1M15 12h1M9 17h6',clock:'M12 8v5l3 2M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0',database:'M3 6c0-5 18-5 18 0s-18 5-18 0v12c0 5 18 5 18 0V6M3 12c0 5 18 5 18 0',book:'M3 3h6a4 4 0 0 1 3 2 4 4 0 0 1 3-2h6v17h-6a4 4 0 0 0-3 1 4 4 0 0 0-3-1H3ZM12 5v16',shield:'m12 2 9 4v6c0 5-9 10-9 10S3 17 3 12V6ZM8 12l3 3 5-6',layers:'m12 2 10 6-10 6L2 8ZM2 13l10 6 10-6M2 18l10 5 10-5',file:'M5 2h9l5 5v15H5ZM14 2v6h5M8 13h8M8 17h6',link:'m10 13 4-4M8 16l-2 2a4 4 0 0 1-5-5l5-5a4 4 0 0 1 6 1M16 8l2-2a4 4 0 0 1 5 5l-5 5a4 4 0 0 1-6-1',bell:'M6 9a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4',plus:'M12 5v14M5 12h14',check:'m5 12 4 4L19 6',close:'m6 6 12 12M6 18 18 6',search:'M16 10a6 6 0 1 1-12 0 6 6 0 0 1 12 0ZM15 15l6 6',store:'M3 9h18l-2-6H5ZM4 9v12h16V9M9 21v-7h6v7',play:'m8 4 12 8-12 8Z',settings:'M4 7h16M4 17h16M9 3v8M16 13v8',box:'m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10',arrow:'M5 12h14m-5-5 5 5-5 5',money:'M3 5h18v14H3ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0',folder:'M3 5h6l3 3h9v13H3Z',
+  jlStaffChat:'M12 6V2.5M8 6h8a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-6a4 4 0 0 1 4-4ZM1.5 11.5v3M22.5 11.5v3M9 11.5v3M15 11.5v3',
+  jlChatBubble:'M7 3.5h10A5 5 0 0 1 22 8.5v5a5 5 0 0 1-5 5h-5L6.5 22v-3.5A5 5 0 0 1 2 13.5v-5a5 5 0 0 1 5-5ZM7.5 9h9M7.5 13h5',
   jlCollaboration:'M12 7.5a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM2 20v-1.25a5 5 0 0 1 5-5h2.5a5 5 0 0 1 5 5V20M15.5 4a3.65 3.65 0 0 1 0 7M17.75 14A5 5 0 0 1 22 19v1',
   jlInsights:'m3 10 5.5-5 5 3L20 2.75M4 20.5v-5M10 20.5v-9M16 20.5V14M21 20.5V9',
   jlIntelligence:'M10 4.5C11.5 10.5 12.5 11.5 18.5 13 12.5 14.5 11.5 15.5 10 21.5 8.5 15.5 7.5 14.5 1.5 13 7.5 11.5 8.5 10.5 10 4.5ZM19 2v6M16 5h6',
@@ -6938,10 +6940,10 @@ function jlStaffOutput(message,place){
 }
 function jlHistoryOutput(item,note,place){
   if(note.type==='user')return;
-  if(item.employee)return jlStaffOutput(staffConversationItems(item.employee)[place],place);
+  if(item.employee&&!note.historyTable)return jlStaffOutput(item.thread[place],place);
   if(note.historyTable?.length){
     const rows=note.historyTable;
-    return {place,title:item.title,hint:`数据明细 · ${rows.length-1} 行`,icon:'file',html:()=>historyMessageTable(rows)};
+    return {place,title:note.tableTitle||item.title,hint:`数据明细 · ${rows.length-1} 行`,icon:'file',html:()=>historyMessageTable(rows)};
   }
   if(note.memory){
     const reply=note.memory;
@@ -13443,7 +13445,8 @@ function sendStaffRequest(referencedSkills=[],existingTokenRun,existingDispatch,
   let response;
   try {response=routeStaffRequest(employee,scopedRequest,previous,referencedSkills,tokenRun,memoryScope);}
   catch (error) {tokenCancel(tokenRun);throw error;}
-  thread.push({type:'user',text,at:Date.now(),skills:referencedSkills},{type:'employee',originalRequest:text,
+  const continuedExample=!thread.length&&historyMessage?.fromExample;
+  thread.push({type:'user',text,at:Date.now(),skills:referencedSkills,...(continuedExample?{continuedExample:true}:{})},{type:'employee',originalRequest:text,
     ...(memoryScope&&response.kind==='read'?{memoryScope,scopedRequest}:{}),...response});
   if (!response.attributionId) logCapabilityRun({employee,skills:[state.skills.find(skill=>skill.name===response.skill)],prompt:text,result:response.detail||response.title,source:'员工对话',resolvedSources:response.resolvedSources,scopeLabel:employee.scope,tokenRun,
     status:response.kind==='blocked'?'已阻止':response.kind==='info'?'待补充':'完成'});
@@ -18960,8 +18963,11 @@ function restoreWorkspaceConversation(item,remember=true) {
 function clearWorkspaceConversation() {currentWorkspaceConversation='';conversationStarted=false;workspaceMemorySession=null;nextConversationTemporary=false;}
 
 // 历史页内置会话只对当前企业的经营负责人可见。实际续聊时再纳入个人记录。
+function historySamplesAllowed(){
+  return tenantId==='luopan'&&activeWorkspaceProfile().id==='lin'&&businessHasFullSample();
+}
 function historyOpeningChats(){
-  if(tenantId!=='luopan'||activeWorkspaceProfile().id!=='lin'||!businessHasFullSample())return [];
+  if(!historySamplesAllowed())return [];
   if(!aiDemo.historyFirstSeenAt){aiDemo.historyFirstSeenAt=Date.now();persist({silent:true});}
   const anchor=aiDemo.historyFirstSeenAt;
   const entries=[
@@ -19017,6 +19023,48 @@ function historyOpeningChats(){
   }));
 }
 
+// 示例只参与历史展示。续聊时只保存实际发送的消息，沿用数字员工交办流程。
+const historyStaffExamples={
+  'emp-inventory':{
+    minutes:6,topic:'断货预警',tableTitle:'华东仓到货与缺口试算',
+    question:'华东仓的白色保温杯，现货能撑到下一批到货吗？',
+    skill:'可售天数计算',title:'现货能卖 5 天',
+    answer:'500ml 白色款（SZLP-BW-500-WH）有 420 件可售，近 7 天日均卖出 84 件。常规补货要 9 天，第 6 天起就有断货风险。',
+    followup:'如果在途的 168 件能在第 5 天入库，还要调多少货？',
+    followupSkill:'补货试算',result:'还需调拨 168 件',
+    detail:'9 天预计卖出 756 件，现货和在途合计 588 件。建议在第 8 天开卖前补齐 168 件。如果在途延误，先确保第 6 天有货可卖。',
+    table:[['到货情况','可用量','可售天数','9 天缺口'],['在途按时入库','588 件','7 天','168 件'],['在途未能入库','420 件','5 天','336 件']]
+  },
+  'emp-advertising':{
+    minutes:46,topic:'预算复核',tableTitle:'千川日预算调整试算',
+    question:'千川「保温杯拉新」近 3 天的投放回报怎么样？',
+    skill:'投放计划诊断',title:'计划 QC-181202 的 ROAS 为 2.73',
+    answer:'近 3 天消耗 8,600 元，归因成交 23,480 元。平均每天消耗约 2,867 元。要判断是否值得加投，还要看退款和商品毛利。',
+    followup:'日预算从 8,000 元降到 7,200 元，能省下 10% 的费用吗？',
+    followupSkill:'预算消耗进度检查',result:'预算上限降低 10%，实际消耗未必减少',
+    detail:'近 3 天的日均消耗低于两个上限。先核对每天是否触及预算，再看低回报素材的消耗占比。这里只做测算，计划预算未修改。',
+    table:[['项目','调整前','调整后试算'],['日预算上限','8,000 元','7,200 元'],['按日均消耗计算的使用率','35.8%','39.8%']]
+  },
+  'emp-data-reconciliation':{
+    minutes:126,topic:'大区对账',tableTitle:'各大区订单差异表',
+    question:'团队日报的订单总数和明细一致，为什么华东还少了 18 单？',
+    skill:'团队大区归属对账',title:'18 单在日报中被计入华南',
+    answer:'两个来源都是 7,705 单。华东少计 18 单，华南多计 18 单，华北一致。按订单 ID 核对后，差异来自同一批订单使用了不同版本的大区映射。',
+    followup:'重算日报后，怎么确认这批订单已经归对了？',
+    followupSkill:'团队大区归属对账',result:'按下单时生效的大区归属逐单复核',
+    detail:'先核对这 18 个订单 ID，确认都只在华东出现一次。再核对华东 4,320 单、华南 1,560 单、华北 1,825 单，最后检查总数仍为 7,705 单。',
+    table:[['大区','订单明细','重算前日报','日报差额'],['华东','4,320','4,302','−18'],['华南','1,560','1,578','+18'],['华北','1,825','1,825','0'],['合计','7,705','7,705','0']]
+  }
+};
+function historyStaffOpening(sample){
+  const at=aiDemo.historyFirstSeenAt-sample.minutes*60000;
+  return [
+    {type:'user',text:sample.question,at:at-120000,source:'示例对话'},
+    {type:'employee',kind:'info',skill:sample.skill,title:sample.title,detail:sample.answer},
+    {type:'user',text:sample.followup,at},
+    {type:'employee',kind:'info',skill:sample.followupSkill,title:sample.result,detail:sample.detail,historyTable:sample.table,tableTitle:sample.tableTitle}
+  ];
+}
 function historyStaffReply(note){
   if(note.memoryScope&&!employeeMemoryResultVisible(note.memoryScope))return '团队或数据权限已变化，请重新查询。';
   return [note.title,note.detail,note.next].filter(Boolean).map(jlSystemCaption).join('\n')||'请在数字员工工作对话中查看结果。';
@@ -19025,7 +19073,7 @@ function workspaceHistoryItems(titlesOnly=false){
   const owner=activeWorkspaceProfile();
   if(owner.guest)return [];
   const saved=workspaceConversations();
-  const {pins,titles}=historyOptions();
+  const {pins,titles,removed}=historyOptions();
   const ids=new Set(saved.map(item=>item.id));
   const entries=[...saved,...historyOpeningChats().filter(item=>!ids.has(item.id))];
   const chats=entries.filter(canOpenWorkspaceConversation).map(item=>{
@@ -19042,16 +19090,21 @@ function workspaceHistoryItems(titlesOnly=false){
     messages.push(...item.notes.map(note=>({...note,text:note.type==='user'?note.text:note.memory?memoryReplyText(note.memory):jlSystemCaption(note.text)})));
     return {record:item,id:item.id,title:item.title,time:item.updated,kind:'经营对话',creatorName:item.creatorName||owner.name,glyph:item.glyph||'message',messages};
   });
+  const showSamples=historySamplesAllowed();
   const employees=state.employees.flatMap(employee=>{
-    const thread=aiDemo.employeeConversations?.[`${owner.id}:${employee.id}`]||[];
+    const savedThread=aiDemo.employeeConversations?.[employeeConversationKey(employee)]||[];
+    const sample=showSamples && employee.active && !removed.includes(employee.id) &&
+      (!savedThread.length||savedThread[0].continuedExample) && historyStaffExamples[employee.id];
+    const thread=sample?[...historyStaffOpening(sample),...savedThread]:savedThread;
     const requests=thread.filter(note=>note.type==='user');
     if(!requests.length||!requests.every(note=>businessPromptAllowed(note.text)))return [];
     if(titlesOnly)return [{id:employee.id,title:titles[employee.id]||employee.name,time:requests.at(-1).at||0,employee}];
+    const title=titles[employee.id]||(sample?employee.name+'·'+sample.topic:employee.name);
     const messages=thread.map(note=>{
       if(note.type==='user')return {type:'user',text:note.text};
-      return {type:'ai',text:note.memoryScope&&!employeeMemoryResultVisible(note.memoryScope)?historyStaffReply(note):note.kind==='performance'?note.summary:note.kind==='reconciliation'?note.report.summary:historyStaffReply(note)};
+      return {type:'ai',historyTable:note.historyTable,tableTitle:note.tableTitle,text:note.memoryScope&&!employeeMemoryResultVisible(note.memoryScope)?historyStaffReply(note):note.kind==='performance'?note.summary:note.kind==='reconciliation'?note.report.summary:historyStaffReply(note)};
     });
-    return [{id:employee.id,title:titles[employee.id]||employee.name,time:requests.at(-1).at||0,kind:'数字员工',creatorName:requests[0].creatorName||owner.name,glyph:'robot',messages,employee}];
+    return [{id:employee.id,title,time:requests.at(-1).at||0,kind:'数字员工',creatorName:requests[0].creatorName||owner.name,glyph:'robot',messages,employee,thread,example:!!sample}];
   });
   if(titlesOnly)return [...chats,...employees];
   const rank=new Map(pins.map((id,i)=>[id,pins.length-i]));
@@ -19062,9 +19115,10 @@ function workspaceHistoryItems(titlesOnly=false){
 // 左侧只展示当前账号可访问的最近会话，不受历史会话页的日期和搜索条件影响。
 let jlRecentExpanded=false;
 const jlRecentLimit=5;
-function jlConversationGlyph(item){
+function jlConversationGlyph(item, recent=false){
   const staff=!!item.employee;
-  return `<span class="history-glyph" data-kind="${staff?'employee':'ordinary'}" role="img" aria-label="${staff?'数字员工':'普通对话'}">${icon(staff?'robot':'message')}</span>`;
+  const glyph=recent?(staff?'jlStaffChat':'jlChatBubble'):(staff?'robot':'message');
+  return `<span class="history-glyph" data-kind="${staff?'employee':'ordinary'}" role="img" aria-label="${staff?'数字员工':'普通对话'}">${icon(glyph)}</span>`;
 }
 // 最近会话使用独立地址，完整列表保留自己的搜索与筛选。
 function jlStaffHistoryId(hash=location.hash.slice(1)){
@@ -19087,7 +19141,7 @@ function jlRecentConversations(){
     route==='employees'&&employeeView==='chat'&&employeeTab==='chat'?employeeNavDefault()?.id:null;
   const titles=visible.map(item=>{
     const title=item.title||'未命名对话';
-    return `<li><button type="button" data-jl-recent="${esc(item.id)}" title="${esc(title)}" ${item.id===current?'aria-current="true"':''}>${jlConversationGlyph(item)}<span class="jl-recent-title">${esc(title)}</span></button></li>`;
+    return `<li><button type="button" data-jl-recent="${esc(item.id)}" title="${esc(title)}" ${item.id===current?'aria-current="true"':''}>${jlConversationGlyph(item,true)}<span class="jl-recent-title">${esc(title)}</span></button></li>`;
   }).join('');
   return `<section id="jl-studio-recent" aria-labelledby="jl-recent-label">
     <div class="jl-recent-head"><h2 id="jl-recent-label">最近</h2>
@@ -19236,7 +19290,10 @@ function changeHistoryItem(item,op,title){
     historyDrafts.delete(historyDraftKey(id));
     historyStaffPrompts.delete(historyDraftKey(id));historyRefDrafts.delete(historyDraftKey(id));
     delete options.titles[id];
-    if(employee)delete aiDemo.employeeConversations[employeeConversationKey(employee)];
+    if(employee){
+      delete aiDemo.employeeConversations[employeeConversationKey(employee)];
+      if(historyStaffExamples[id]&&!options.removed.includes(id))options.removed.push(id);
+    }
     else{
       if(index>=0)saved.splice(index,1);
       if(id.startsWith('history-start-'))options.removed.push(id);
@@ -19394,7 +19451,7 @@ function sendHistoryReply(form){
   if(!item){toast('该会话已不可访问');return;}
   if(!businessPromptAllowed(prompt)){toast('当前身份没有请求中店铺或商品的可见数据');return;}
   if(item.employee){
-    if(!sendStaffRequest([],null,null,{employee:item.employee,text:prompt}))return;
+    if(!sendStaffRequest([],null,null,{employee:item.employee,text:prompt,fromExample:item.example}))return;
     if(staffDraft?.selection)recordQuickPrompt(staffDraft.selection);
     historyStaffPrompts.delete(key);
   }else{
@@ -19454,7 +19511,7 @@ function historyMeta(item){return `${item.kind}${item.time?' · '+esc(boardTimes
 
 function historyMessageRows(item,results){
   if(item.employee){
-    return staffConversationItems(item.employee).map((message,i)=>
+    return item.thread.map((message,i)=>
       staffChatMessage(item.employee,message,results.find(x=>x.place===i))).join('');
   }
   const owner=activeWorkspaceProfile();
