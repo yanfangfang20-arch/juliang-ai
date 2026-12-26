@@ -4129,7 +4129,7 @@ body.juliang-app #main .attention-count.is-subtle{background:#ffeeef;color:#cb28
 #main .conversation-history-item[aria-pressed=true]{background:#eaf2ff}
 #main .conversation-history-item[aria-pressed=true] strong{color:var(--jl-action);--jl-weight:600}
 #main .history-glyph{width:30px;height:30px;border-radius:7px;display:grid;place-items:center;background:#edf4ff;color:var(--jl-action)}
-#main .history-glyph>.icon{width:17px;height:17px}
+#main .history-glyph>.icon{width:18px;height:18px;stroke-width:1.8}
 #main .conversation-history-item[aria-pressed=true] .history-glyph{background:white}
 #main .conversation-history-item strong{
   min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
@@ -6026,8 +6026,6 @@ body.juliang-app #main {
     }
     @media(max-width:900px){& button{min-height:36px}}
   }
-  #main .history-glyph[data-kind="employee"]{color:#7456cf}
-  #main .conversation-history-item:not([aria-pressed=true]) .history-glyph[data-kind="employee"]{background:#f1edff}
   body.juliang-app #main:has(>.jl-studio,>.jl-history-focus){padding-bottom:0}
   body.juliang-app #main .jl-history-focus{
     height:calc(100dvh - var(--jl-header-height,110px) - 24px);min-width:0;
@@ -19115,9 +19113,9 @@ function workspaceHistoryItems(titlesOnly=false){
 // 左侧只展示当前账号可访问的最近会话，不受历史会话页的日期和搜索条件影响。
 let jlRecentExpanded=false;
 const jlRecentLimit=5;
-function jlConversationGlyph(item, recent=false){
+function jlConversationGlyph(item){
   const staff=!!item.employee;
-  const glyph=recent?(staff?'jlStaffChat':'jlChatBubble'):(staff?'robot':'message');
+  const glyph=staff?'jlStaffChat':'jlChatBubble';
   return `<span class="history-glyph" data-kind="${staff?'employee':'ordinary'}" role="img" aria-label="${staff?'数字员工':'普通对话'}">${icon(glyph)}</span>`;
 }
 // 最近会话使用独立地址，完整列表保留自己的搜索与筛选。
@@ -19141,7 +19139,7 @@ function jlRecentConversations(){
     route==='employees'&&employeeView==='chat'&&employeeTab==='chat'?employeeNavDefault()?.id:null;
   const titles=visible.map(item=>{
     const title=item.title||'未命名对话';
-    return `<li><button type="button" data-jl-recent="${esc(item.id)}" title="${esc(title)}" ${item.id===current?'aria-current="true"':''}>${jlConversationGlyph(item,true)}<span class="jl-recent-title">${esc(title)}</span></button></li>`;
+    return `<li><button type="button" data-jl-recent="${esc(item.id)}" title="${esc(title)}" ${item.id===current?'aria-current="true"':''}>${jlConversationGlyph(item)}<span class="jl-recent-title">${esc(title)}</span></button></li>`;
   }).join('');
   return `<section id="jl-studio-recent" aria-labelledby="jl-recent-label">
     <div class="jl-recent-head"><h2 id="jl-recent-label">最近</h2>
